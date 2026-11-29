@@ -120,7 +120,7 @@ $`\gamma^t`$ is omitted in the paper.
 
 ## VLA models
 
-We use [<b>OpenVLA</b>](/p/9f70ad69a5f8831d9a498197018cb112?v=59d0ad69a5f883b0862508d57fc1e503&pvs=25) and it receives a <b>single</b> RGB image $`o_t`$, so $`H=1`$.
+We use [<b>OpenVLA</b>](openvla.html) and it receives a <b>single</b> RGB image $`o_t`$, so $`H=1`$.
 
 # Effective RL fine-tuning of VLA models
 

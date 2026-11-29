@@ -128,7 +128,7 @@ We use [<b>OpenVLA</b>](openvla.html) and it receives a <b>single</b> RGB image 
 
 ## RL algorithms: PPO, GRPO, DPO
 
-- <b>PPO</b>: on-policy updates. Open-Reasoner-Zero(<b>ORZ</b>) disabling Generalized Advantage Estimation(<b>GAE</b>) can boost performance when fine-tuning large models. So we compare PPO and PPO-ORZ.
+- [<b>PPO</b>](ppo.html): on-policy updates. Open-Reasoner-Zero(<b>ORZ</b>) disabling Generalized Advantage Estimation(<b>GAE</b>) can boost performance when fine-tuning large models. So we compare PPO and PPO-ORZ.
 - <b>GRPO</b>: directly computes advantages <b>without explicit value estimation</b>. $`\hat{A}^i_t=\frac{r^i-\text{mean}(\bold{r})}{\text{std}(\bold{r})}`$.
 - <b>DPO</b>: uses offline datasets with pairwise preferences. Since contrastive trajectories from same initial state in robotic tasks is difficult, we infer <b>trajectory-level</b> preferences.
 

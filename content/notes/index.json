@@ -295,5 +295,20 @@
     "sourceId": "3df0ad69a5f881ec95c5c1fea19ac44a",
     "authors": "Shukor et al.",
     "sourceFormat": "notion"
+  },
+  {
+    "slug": "vla-rl-generalization",
+    "title": "VLA_11. What Can RL Bring to VLA Generalization? An Empirical Study",
+    "date": "2026-11-29",
+    "category": "Paper Reviews",
+    "topic": "VLA",
+    "paperYear": "2025",
+    "paperUrl": "https://arxiv.org/abs/2505.19789",
+    "summary": "RL fine-tuning, PPO",
+    "file": "vla-rl-generalization.md",
+    "dateLabel": "Imported",
+    "sourceId": "4010ad69a5f881f0b0e4cdea7357b600",
+    "authors": "Liu et al.",
+    "sourceFormat": "notion"
   }
 ]

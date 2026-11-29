@@ -1,3 +1,5 @@
+> Source: These notes were prepared based on the lectures in [this YouTube playlist](https://youtube.com/playlist?list=PLvbUC2Zh5oJtYXow4jawpZJ2xBel6vGhC&si=BSzDIsWbd5hzN3yF).
+
 <table_of_contents color="gray"/>
 # Markov Decision Process
 ## Markov Process

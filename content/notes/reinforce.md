@@ -1,3 +1,5 @@
+> Source: These notes were prepared based on the lectures in [this YouTube playlist](https://youtube.com/playlist?list=PLvbUC2Zh5oJtYXow4jawpZJ2xBel6vGhC&si=BSzDIsWbd5hzN3yF).
+
 # Policy Gradient Algorithm
 It is used in RL problems with **continuous** action spaces. It directly learns the optimal policy by a parametric probability distribution $`\pi_\theta(a|s)`$, which stochastically selects action a in state s according to parameter $`\theta`$. It typically proceeds by sampling this stochastic policy and adjusting $`\theta`$ in the direction of grater **total reward**, so there is no need for experience replay.
 Trajectory: $`\tau = s_0, a_0, r_1, s_1, a_1, \cdots, s_T`$
@@ -19,7 +21,7 @@ And $`\nabla (\log p(s_0)+\sum \log p(s_{t+1}|s_t, a_t)) \rightarrow 0`$, so tha
 <empty-block/>
 Thus we can approximate the expectation by **sampling**.
 ### Markov Chain Monte Carlo(MCMC)
-Sample a large number of trajectories using minibatch and take their average, which is an unbiased approximation. This is called **Morkov Chain Monte Carlo**.
+Sample a large number of trajectories using minibatch and take their average, which is an unbiased approximation. This is called **Markov Chain Monte Carlo**.
 Even though the gradient of the parametrized policy does not depend on $`r(\tau)`$, depending on $`\theta`$, this term adds high variance in MCMC sampling because of erratic trajectories. Instead, total reward $`r(\tau)`$ of the trajectory $`\tau`$ can be replaced by discounted return $`G_t`$.
 This PG algorithm is called **REINFORCE**.
 # REINFORCE

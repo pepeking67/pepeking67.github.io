@@ -376,7 +376,7 @@ For each conditional vector field for $x_1$, $u_t(x|x_1)$, we weight conditional
 <callout icon="💡" color="gray_bg">
 $\text{Thm. 1}$
 
-Given $u_t(x|x_1)$ that generates conditional probability paths $p_t(x|x_1)$ for any distribution $q(x_1)$, the <b>marginal vector field </b><b>$u_t$</b><b> in(8) generates the marginal probability path </b><b>$p_t$</b><b> </b>in (6).
+Given $u_t(x|x_1)$ that generates conditional probability paths $p_t(x|x_1)$ for any distribution $q(x_1)$, the <b>marginal vector field </b><b>$u_t$</b><b> in (8) generates the marginal probability path </b><b>$p_t$</b><b> </b>in (6).
 
 i.e. $u_t$ and $p_t$ satisfy the continuity equation (26).
 </callout>

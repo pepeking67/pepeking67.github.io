@@ -64,7 +64,10 @@ class ReferenceParser(HTMLParser):
             self.stack = self.stack[:len(self.stack) - 1 - self.stack[::-1].index(tag)]
 
     def handle_data(self, data):
-        if any(tag in self.stack for tag in ('a', 'button', 'code', 'pre', 'script', 'style')):
+        if any(tag in self.stack for tag in (
+            'a', 'button', 'code', 'pre', 'script', 'style', 'summary',
+            'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        )):
             self.output.append(data)
             return
 

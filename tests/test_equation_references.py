@@ -58,6 +58,15 @@ class EquationReferencesTest(unittest.TestCase):
             source = '<a href="' + url + '">link</a>'
             self.assertEqual(local_note_links(source, entries, "notes"), source)
 
+    def test_titles_and_toggle_labels_stay_plain(self):
+        source = ('<h2>Equation (1)</h2><details><summary><strong>Derive (1)</strong>'
+                  '</summary><p>Apply (1).</p></details><h3>Result (1)</h3>')
+        rendered = link_equation_references(source, ["1"])
+        self.assertEqual(rendered.count('class="equation-ref"'), 1)
+        self.assertIn('<h2>Equation (1)</h2>', rendered)
+        self.assertIn('<summary><strong>Derive (1)</strong></summary>', rendered)
+        self.assertIn('<h3>Result (1)</h3>', rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

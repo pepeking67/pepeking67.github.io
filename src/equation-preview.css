@@ -1,0 +1,9 @@
+.equation-ref{display:inline;border:0;border-radius:0;padding:0;background:none;color:var(--accent,#2670a5);font:inherit;line-height:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.equation-ref:hover{text-decoration-style:solid}
+.equation-ref:focus-visible{outline:2px solid var(--accent,#2670a5);outline-offset:3px}
+.equation-preview{position:fixed;z-index:1000;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);max-height:65vh;overflow:auto;padding:16px 18px;border:1px solid #d5d5d5;border-radius:2px;background:#fff;color:#222;box-shadow:0 4px 18px #0002;font:16px/1.5 Arial,Helvetica,sans-serif}
+.equation-preview[hidden]{display:none}
+.equation-preview:focus{outline:none}
+.equation-preview:focus-visible{border-color:#777}
+.equation-preview .katex-display{margin:0;overflow-x:auto;overflow-y:hidden;padding:5px 2px}
+@media(max-width:600px){.equation-preview{padding:12px;font-size:14px;max-height:55vh}}

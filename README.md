@@ -34,6 +34,10 @@ Notion callouts and proofs are converted only for presentation. Course images re
 
 For newly imported Notion pages, set `sourceFormat` to `notion` in the metadata. The builder adds Markdown list boundaries for display without changing the stored source body.
 
+For the current Notion export syntax (ordinary `$...$` math and `<toggle>` / `<image>` blocks), use `sourceFormat: "notion-v2"`. Keep the fetched body verbatim. Set `internalNoteLinks: true` on new imports so links to Notion pages already represented by a `sourceId` open their local site notes instead.
+
+To enable equation previews, review the prose references in context and add their labels to `equationReferenceLabels` (for example, `["1", "4", "i"]`). The builder validates the corresponding block `\tag{...}` labels and turns reviewed parenthesized references into inline controls. Clicking opens only the equation, without navigation; Escape or an outside click closes it. Do not enable labels based only on a number match when the prose refers to another paper or an ordinary numbered item. Run `python -m unittest discover -s tests` when changing this importer.
+
 ## Experience pages
 Madcamp week pages live in `content/experiences/` with their own metadata index and are linked from Experiences. They share the standalone reader and right-hand outline, retain original images and videos, and are excluded from Study / Notes counts. Unsupported Notion embeds remain links to their original blocks.
 

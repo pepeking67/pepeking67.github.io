@@ -9,6 +9,7 @@ import subprocess
 import markdown
 from markdown.extensions.toc import slugify
 from urllib.parse import urlparse, parse_qs
+from scripts.equation_references import equation_id, link_equation_references, local_note_links, protect_notion_math
 
 root=Path(__file__).resolve().parent
 dist=root/'docs'
@@ -46,6 +47,13 @@ for note in entries:
  path=(source_directory/note['file']).resolve()
  assert path.is_relative_to(source_directory)
  source=path.read_text()
+ # Current Notion export syntax is normalized only for presentation.
+ if note.get('sourceFormat')=='notion-v2':
+  source=re.sub(r'<table-of-contents[^>]*/>', '', source)
+  source=re.sub(r'<image source="([^"]+)"\s*/>', r'![](\1)', source)
+  source=re.sub(r'<toggle>\s*\n([^\n]+)\n', r'<details>\n<summary>\1</summary>\n', source)
+  source=source.replace('</toggle>', '</details>')
+  source=re.sub(r'</?p\s*>|<p\s*/>', '\n\n', source)
  code_blocks=[]
  if note['category']=='Experiences' or note.get('preserveCode'):
   def preserve_code(m):
@@ -83,14 +91,20 @@ for note in entries:
  # Bold with trailing whitespace is valid in Notion; normalize its delimiter placement for HTML.
  source=re.sub(r'\*\*([^*\n]+)\*\*',lambda m:m.group(1)[:len(m.group(1))-len(m.group(1).lstrip())]+'**'+m.group(1).strip()+'**'+m.group(1)[len(m.group(1).rstrip()):],source)
 
- def stash(m):
-  display=m.group(1) is not None
-  tex=(m.group(1) if display else m.group(2)).strip()
+ def stash(display,tex):
+  tex=tex.strip()
+  if note.get('sourceFormat')=='notion-v2':
+   tex=re.sub(r'<br\s*/?>', '', tex)
+   # Repair an export wrapper without changing the visible equation text.
+   tex=tex.replace(r'\text{Def. (Continuous equation})', r'\text{Def. (Continuous equation)}')
   index=len(equations);equations.append({'tex':tex,'display':display,'note':note['slug']})
   placeholder=f'NOTIONMATHPLACEHOLDER{index:06d}END'
   return ('\n\n'+placeholder+'\n\n') if display else placeholder
  # Protect math before Markdown can interpret underscores, escapes, and angle brackets.
- source=re.sub(r'\$\$\s*\n?(.*?)\n?\$\$|\$`(.*?)`\$',stash,source,flags=re.S)
+ if note.get('sourceFormat')=='notion-v2':
+  source=protect_notion_math(source,stash)
+ else:
+  source=re.sub(r'\$\$\s*\n?(.*?)\n?\$\$|\$`(.*?)`\$',lambda m:stash(m.group(1) is not None,m.group(1) if m.group(1) is not None else m.group(2)),source,flags=re.S)
  source=source.replace(r'\<','&lt;').replace(r'\>','&gt;')
  # Notion indents ordinary prose and callouts with tabs. They are not code blocks.
  source=re.sub(r'^>\s*\n[\t ]+([^\n]+)', r'\n> \1\n\n',source,flags=re.M)
@@ -104,7 +118,7 @@ for note in entries:
  else:source=re.sub(r'^(?:\t| {4})+([^\n]+)', r'\n\1\n',source,flags=re.M)
  # Notion exports adjacent paragraph/list blocks without Markdown's blank lines.
  # Add display-only boundaries so bullets do not become inline paragraph text.
- if note.get('sourceFormat')=='notion':
+ if note.get('sourceFormat') in {'notion','notion-v2'}:
   lines=source.splitlines();normalized=[];in_code=False
   is_list=lambda line:bool(re.match(r'^\s*(?:[-+*]|\d+[.)])\s+',line))
   for i,line in enumerate(lines):
@@ -132,11 +146,30 @@ if errors:
  print(json.dumps(errors,ensure_ascii=False,indent=2))
  raise SystemExit(f'{len(errors)} math expressions could not be rendered.')
 for note,(rendered,toc) in zip(entries,prepared):
+ tags={}
+ if note.get('equationReferenceLabels'):
+  for i,equation in enumerate(equations):
+   if equation['note']==note['slug'] and equation['display']:
+    tag=re.search(r'\\tag\*?\{([^{}]+)\}',equation['tex'])
+    if tag:
+     label=tag.group(1)
+     if label in tags:raise SystemExit(f'Duplicate equation tag {label} in {note["slug"]}')
+     tags[label]=i
+  missing=set(note['equationReferenceLabels'])-set(tags)
+  if missing:raise SystemExit(f'Missing equation tags in {note["slug"]}: {missing}')
+  rendered=link_equation_references(rendered,note['equationReferenceLabels'])
  def replace(m):
-  index=int(m.group(1));return math_results[index]['html']
+  index=int(m.group(1));result=math_results[index]['html']
+  for label,tag_index in tags.items():
+   if index==tag_index:
+    return '<span class="equation-target" id="'+equation_id(label)+'">'+result+'</span>'
+  return result
  rendered=re.sub(r'NOTIONMATHPLACEHOLDER(\d+)END',replace,rendered)
  toc=re.sub(r'NOTIONMATHPLACEHOLDER(\d+)END',replace,toc)
  rendered=rendered.replace('href="/p/', 'href="https://app.notion.com/p/')
+ if note.get('internalNoteLinks'):
+  folder='experiences' if note['category']=='Experiences' else 'courses' if note['category']=='Courses' else 'notes'
+  rendered=local_note_links(rendered,entries,folder)
  # Image requests go to durable local assets and wait until needed.
  rendered=re.sub(r'<img (?![^>]*loading=)', '<img loading="lazy" decoding="async" ',rendered)
  if 'notion-file-block://' in rendered:raise SystemExit(f'Unresolved image or attachment in {note["slug"]}')
@@ -172,6 +205,11 @@ for note,(rendered,toc) in zip(entries,prepared):
  loader_version=hashlib.sha256((dist/'note-assets.js').read_bytes()).hexdigest()[:12]
  media_loader=f'<script src="../madcamp-media.js?v={hashlib.sha256((root / "src" / "madcamp-media.js").read_bytes()).hexdigest()[:12]}" defer></script>' if 'data-video-manifest=' in rendered else ''
  image_loader=f'<script src="../note-assets.js?v={loader_version}" defer></script>' if 'data-image-pack=' in rendered else ''
+ equation_assets=''
+ if 'data-equation-ref=' in rendered:
+  for filename,kind in [('equation-preview.css','style'),('equation-preview.js','script')]:
+   asset_version=hashlib.sha256((dist/filename).read_bytes()).hexdigest()[:12]
+   equation_assets+=(f'<link rel="stylesheet" href="../{filename}?v={asset_version}">' if kind=='style' else f'<script src="../{filename}?v={asset_version}" defer></script>')
  outline=f'<aside class="review-outline" aria-label="Table of contents"><details open><summary>On this page</summary>{toc}</details></aside>' if '<li>' in toc else ''
  page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -179,7 +217,7 @@ for note,(rendered,toc) in zip(entries,prepared):
 <meta name="description" content="{esc(note.get('summary') or note['title'])}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css?v={version}"><link rel="stylesheet" href="../assets/katex/katex.min.css">
-{image_loader}{media_loader}</head><body class="review-page"><a class="skip" href="#review-body">{skip_label}</a>
+{image_loader}{media_loader}{equation_assets}</head><body class="review-page"><a class="skip" href="#review-body">{skip_label}</a>
 <header class="review-topbar"><a href="../index.html">Kim Su Hwan</a><a href="../index.html#{home_anchor}">← {back_label}</a></header>
 <main class="review-shell"><article class="review-article"><header class="review-header"><p class="note-meta">{meta}</p><h1>{esc(note['title'])}</h1>{authors}<div class="review-links">{paper}</div></header>
 <div class="review-body" id="review-body">{rendered}</div>

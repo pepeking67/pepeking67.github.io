@@ -6,4 +6,5 @@
 .equation-preview:focus{outline:none}
 .equation-preview:focus-visible{border-color:#777}
 .equation-preview .katex-display{margin:0;overflow-x:auto;overflow-y:hidden;padding:5px 2px}
+.equation-preview .katex-display .tag{position:static;display:inline-block;margin-left:1.5em}
 @media(max-width:600px){.equation-preview{padding:12px;font-size:14px;max-height:55vh}}

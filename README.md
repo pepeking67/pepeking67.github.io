@@ -30,6 +30,8 @@ GitHub Pages: Deploy from a branch → `main` → `/docs`. No backend, credentia
 
 All categories share the standalone reading page with the table of contents on the right (above the article on smaller screens). Keep the imported Markdown body unchanged in `content/notes/`, and add its title, category, topic, slug, file, and sourceId to `content/notes/index.json`. Course notes use the course name followed by `(1)`, `(2)`, etc.; the summary identifies the source section. Counts, title sorting, and 5-entry pagination update from this index.
 
+Study-note pages also have static Previous / Next links at the end of the article. They follow the full category (for example, all Paper Reviews or all Mathematics), independent of field filters and the five-entry list pages. The homepage and builder share the English, case-insensitive, natural title comparator in `src/note-order.js`. The first and last notes show only the available direction; a category with one note has no navigation links. Rebuild after adding or renaming notes. Check ordering with `node --test tests/note_navigation.test.cjs`.
+
 Notion callouts and proofs are converted only for presentation. Course images retain their original bytes in local image packs under `src/assets/notes/`; `content/notion-assets.json` and `content/image-dimensions.json` connect stable references to those images. The reader loads image packs as they approach the viewport. Never commit temporary signed Notion URLs or modify the Notion source while importing.
 
 For newly imported Notion pages, set `sourceFormat` to `notion` in the metadata. The builder adds Markdown list boundaries for display without changing the stored source body.

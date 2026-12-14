@@ -7,12 +7,14 @@ let currentPage=1;
 const pageSize=5;
 const pagination=document.querySelector('#notes-pagination');
 const notesCount=document.querySelector('#notes-count');
-const titleOrder=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+// Older cached homepage HTML may not include the shared helper yet.
+const compareTitles=window.NoteOrder?.compareTitles||new Intl.Collator('en',{numeric:true,sensitivity:'base'}).compare;
+const compareNotes=window.NoteOrder?.compareNotes||((a,b)=>compareTitles(a.title,b.title));
 const paperFieldFilter=document.querySelector('#paper-field-filter');
 const paperFields=document.querySelector('#paper-fields');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 function renderNotes(){
- notesList.replaceChildren();const filtered=notes.filter(n=>(activeFilter==='All'||n.category===activeFilter)&&(activeFilter!=='Paper Reviews'||activeField==='All'||n.topic===activeField)).sort((a,b)=>titleOrder.compare(a.title,b.title));
+ notesList.replaceChildren();const filtered=notes.filter(n=>(activeFilter==='All'||n.category===activeFilter)&&(activeFilter!=='Paper Reviews'||activeField==='All'||n.topic===activeField)).sort(compareNotes);
  const pageCount=Math.ceil(filtered.length/pageSize);currentPage=Math.max(1,Math.min(currentPage,pageCount||1));
  const start=(currentPage-1)*pageSize;
  notesCount.textContent=filtered.length?`${start+1}–${Math.min(start+pageSize,filtered.length)} of ${filtered.length} notes`:'0 notes';
@@ -35,7 +37,7 @@ function renderCategoryCounts(){
 function noteMeta(note){return [note.category,note.topic,note.paperYear].filter(Boolean).join(' · ');}
 function renderPaperFields(){
  paperFieldFilter.hidden=activeFilter!=='Paper Reviews';
- const fields=[...new Set(notes.filter(n=>n.category==='Paper Reviews').map(n=>n.topic).filter(Boolean))].sort(titleOrder.compare);
+ const fields=[...new Set(notes.filter(n=>n.category==='Paper Reviews').map(n=>n.topic).filter(Boolean))].sort(compareTitles);
  paperFields.replaceChildren();
  ['All',...fields].forEach(field=>{const count=notes.filter(n=>n.category==='Paper Reviews'&&(field==='All'||n.topic===field)).length;const button=el('button',`${field==='All'?'All fields':field} (${count})`);button.type='button';button.classList.toggle('active',field===activeField);button.setAttribute('aria-pressed',String(field===activeField));button.addEventListener('click',()=>{activeField=field;currentPage=1;renderPaperFields();renderNotes();});paperFields.append(button);});
 }

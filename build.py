@@ -32,6 +32,25 @@ experiences=json.loads(experience_index.read_text()) if experience_index.exists(
 course_index=root/'content/courses/index.json'
 courses=json.loads(course_index.read_text()) if course_index.exists() else []
 entries=notes+experiences+courses
+navigation_result=subprocess.run(['node',str(root/'scripts/note_navigation.cjs')],input=json.dumps(notes),text=True,capture_output=True,check=True)
+note_navigation=json.loads(navigation_result.stdout)
+note_order={slug:index for index,slug in enumerate(note_navigation['orderedSlugs'])}
+
+def render_note_navigation(note):
+ neighbors=note_navigation['neighbors'].get(note['slug'],{})
+ links=[]
+ for direction in ('previous','next'):
+  destination=neighbors.get(direction)
+  if not destination:continue
+  label='← Previous' if direction=='previous' else 'Next →'
+  rel='prev' if direction=='previous' else 'next'
+  title=html.escape(destination['title'],quote=True)
+  href=html.escape(destination['slug']+'.html',quote=True)
+  links.append(f'<a class="note-navigation-{direction}" href="{href}" rel="{rel}" aria-label="{direction.title()} note: {title}"><span class="note-navigation-direction">{label}</span><span class="note-navigation-title">{title}</span></a>')
+ if not links:return ''
+ category=html.escape(note['category'],quote=True)
+ return f'<nav class="note-navigation" aria-label="{category} note navigation">'+''.join(links)+'</nav>\n'
+
 asset_map=json.loads((root/'content/notion-assets.json').read_text())
 image_dimensions=json.loads((root/'content/image-dimensions.json').read_text())
 asset_names={local:parse_qs(urlparse(original).query).get('name',[Path(local).name])[0] for original,local in asset_map.items()}
@@ -211,22 +230,27 @@ for note,(rendered,toc) in zip(entries,prepared):
    asset_version=hashlib.sha256((dist/filename).read_bytes()).hexdigest()[:12]
    equation_assets+=(f'<link rel="stylesheet" href="../{filename}?v={asset_version}">' if kind=='style' else f'<script src="../{filename}?v={asset_version}" defer></script>')
  outline=f'<aside class="review-outline" aria-label="Table of contents"><details open><summary>On this page</summary>{toc}</details></aside>' if '<li>' in toc else ''
+ navigation=render_note_navigation(note)
+ navigation_assets=''
+ if navigation:
+  navigation_version=hashlib.sha256((dist/'note-navigation.css').read_bytes()).hexdigest()[:12]
+  navigation_assets=f'<link rel="stylesheet" href="../note-navigation.css?v={navigation_version}">'
  page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(note['title'])} — Kim Su Hwan</title>
 <meta name="description" content="{esc(note.get('summary') or note['title'])}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css?v={version}"><link rel="stylesheet" href="../assets/katex/katex.min.css">
-{image_loader}{media_loader}{equation_assets}</head><body class="review-page"><a class="skip" href="#review-body">{skip_label}</a>
+{image_loader}{media_loader}{equation_assets}{navigation_assets}</head><body class="review-page"><a class="skip" href="#review-body">{skip_label}</a>
 <header class="review-topbar"><a href="../index.html">Kim Su Hwan</a><a href="../index.html#{home_anchor}">← {back_label}</a></header>
 <main class="review-shell"><article class="review-article"><header class="review-header"><p class="note-meta">{meta}</p><h1>{esc(note['title'])}</h1>{authors}<div class="review-links">{paper}</div></header>
 <div class="review-body" id="review-body">{rendered}</div>
-<footer class="review-footer"><a href="../index.html#{home_anchor}">← {footer_label}</a><a href="#">Back to top ↑</a></footer></article>{outline}</main>
+{navigation}<footer class="review-footer"><a href="../index.html#{home_anchor}">← {footer_label}</a><a href="#">Back to top ↑</a></footer></article>{outline}</main>
 </body></html>'''
  page='\n'.join(line.rstrip() for line in page.splitlines())+'\n'
  (dist/folder/f'{note["slug"]}.html').write_text(page)
  note['contentUrl']=f'{folder}/{note["slug"]}.html'
-notes.sort(key=lambda n:n['title'].casefold())
+notes.sort(key=lambda n:note_order[n['slug']])
 (dist/'notes.json').write_text(json.dumps(notes,ensure_ascii=False))
 # Version asset URLs so readers always receive the matching script and stylesheet.
 index=(dist/'index.html').read_text()
@@ -236,7 +260,7 @@ for course in courses:
  certificate=(f'<a class="course-button" href="{esc(course["certificateUrl"])}" target="_blank" rel="noopener noreferrer" aria-label="Certificate for {esc(course["title"])}">Certificate ↗</a>' if course.get('certificateUrl') else f'<button class="course-button" type="button" disabled title="Certificate not added yet" aria-label="Certificate for {esc(course["title"])} — not added yet">Certificate</button>')
  course_rows.append(f'''<article class="experience course-row"><div class="course-copy"><h3><a href="{esc(course['courseUrl'])}" target="_blank" rel="noopener noreferrer">{esc(course['title'])}</a></h3><p class="experience-role">{esc(course['topic'])}</p><p class="experience-description">{esc(course['summary'])}</p></div><div class="course-actions"><a class="course-button" href="courses/{esc(course['slug'])}.html" aria-label="Note for {esc(course['title'])}">Note</a>{certificate}</div></article>''')
 index=index.replace('<!-- COURSE_ROWS -->','\n'.join(course_rows))
-for filename,attribute in [('script.js','src'),('style.css','href'),('courses.css','href')]:
+for filename,attribute in [('note-order.js','src'),('script.js','src'),('style.css','href'),('courses.css','href')]:
  version=hashlib.sha256((dist/filename).read_bytes()).hexdigest()[:12]
  index=index.replace(f'{attribute}="{filename}"',f'{attribute}="{filename}?v={version}"')
 (dist/'index.html').write_text(index)

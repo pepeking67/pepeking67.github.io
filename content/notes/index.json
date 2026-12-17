@@ -353,5 +353,25 @@
       "46",
       "i"
     ]
+  },
+  {
+    "slug": "sac",
+    "title": "RL_8. Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+    "date": "2026-12-17",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2018",
+    "paperUrl": "https://arxiv.org/abs/1801.01290",
+    "summary": "SAC",
+    "file": "sac.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8817e937edeae683f280a",
+    "authors": "Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, Sergey Levine",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true,
+    "equationReferenceLabels": [
+      "3",
+      "4"
+    ]
   }
 ]

@@ -373,5 +373,25 @@
       "3",
       "4"
     ]
+  },
+  {
+    "slug": "td3",
+    "title": "RL_9. Addressing Function Approximation Error in Actor-Critic Methods",
+    "date": "2026-12-19",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2018",
+    "paperUrl": "https://arxiv.org/abs/1802.09477",
+    "summary": "TD3",
+    "file": "td3.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f881be9801c386ebd7139b",
+    "authors": "Scott Fujimoto, Herke van Hoof, David Meger",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true,
+    "equationReferenceLabels": [
+      "5",
+      "6"
+    ]
   }
 ]

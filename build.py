@@ -153,6 +153,8 @@ for note in entries:
  if note['category']!='Courses':
   source=re.sub(r'^(#{1,5})(?= )',r'#\1',source,flags=re.M)
  md=markdown.Markdown(extensions=['fenced_code','tables','toc','md_in_html','sane_lists'],extension_configs={'toc':{'slugify':lambda value,separator:slugify(re.sub(r'NOTIONMATHPLACEHOLDER\d+END','formula',value),separator)}})
+ # Notion escapes literal tildes in prose; leave code and protected TeX intact.
+ if note.get('sourceFormat')=='notion-v2':md.ESCAPED_CHARS.append('~')
  for i,block in enumerate(code_blocks):source=source.replace('MADCAMPCODEBLOCK'+str(i)+'END',block)
  if note.get('introduction'):
   source=note['introduction']+'\n\n[코딩애플 원본 영상 ↗]('+note['videoUrl']+')\n\n'+source

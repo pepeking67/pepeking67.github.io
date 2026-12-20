@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RL_10. Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning — Kim Su Hwan</title>
+<meta name="description" content="Massively parallel RL with GPU simulator Isaac Gym">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=bac6d840eeba"><link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../note-navigation.css?v=3e40792ef761"></head><body class="review-page"><a class="skip" href="#review-body">Skip to review</a>
+<header class="review-topbar"><a href="../index.html">Kim Su Hwan</a><a href="../index.html#notes">← All notes</a></header>
+<main class="review-shell"><article class="review-article"><header class="review-header"><p class="note-meta">Paper Reviews · RL · 2021</p><h1>RL_10. Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</h1><p class="review-authors">Nikita Rudin, David Hoeller, Philipp Reist, Marco Hutter</p><div class="review-links"><a href="https://arxiv.org/abs/2109.11978" target="_blank" rel="noopener noreferrer">Original paper ↗</a></div></header>
+<div class="review-body" id="review-body"><p>Deep Reingorcement Learning(DRL)의 경우 작업의 complexity가 증가할 수록 필요한 데이터의 양도 증가하여 대부분의 연구가 시뮬레이션에서 정책을 학습한 후 이를 실제 로봇에 적용하는 방식으로 진행한다. 하지만 당시의 시뮬레이션을 통해 agent를 학습시키는 데 매우 많은 시간이 필요했다. 본 논문에서는 대규모 병렬화가 on-policy 알고리즘에 미치는 영향을 조사하고, 이런 병렬화 환경에서 어떻게 효율적으로 강화학습 알고리즘을 구성하고, 하이퍼파라미터를 조정할 지 연구한다. Mujoco와 같은 일반적인 로봇 시뮬레이터들은 CPU 기반의 제한적인 병렬화를 지원하기 때문에 GPU 기반의 수천 대의 로봇을 동시에 시뮬레이팅할 수 있는 Isaac Gym을 사용한다. 본 연구에서는 사족보행 로봇을 학습시키는데, 기존의 연구는 12\~120시간의 학습시간이 필요했지만 해당 연구의 접근법으로는 단일 GPU에서 20분 이내에 학습할 수 있었다.
+<img loading="lazy" decoding="async" alt="" src="../assets/reviews/learning-to-walk-4fe2b1a752d5b00bcf6e.png" /></p>
+<p>기존의 연구는 알고리즘의 sample efficiency를 줄이고자 했고, 해당 연구는 computational efficiency에 집중했다. 새로운 알고리즘을 제시했다기 보단 기존 강화학습 알고리즘을 대규모 병렬화 환경에 적합하게 최적화하는 연구이다.</p>
+<p>On-policy 강화학습 알고리즘은 데이터 수집과 정책 업데이트 두 단계로 나뉜다. 정책 업데이트는 신경망의 역전파이기 때문에 GPU를 통해 쉽게 병렬화할 수 있다. 하지만 데이터 수집의 경우 환경과 순차적으로 상호작용해야 하기 때문에 병렬화가 어렵다.</p>
+<p>이를 위해 우선 GPU 환경의 Isaac Gym에서 수천 대의 로봇을 학습시킬 수 있는 환경을 제시한다. 모든 로봇이 공통 지형을 사용해야 하기 때문에 모든 종류의 지형을 타일 형태로 배치하여 로봇의 위치만 변경하여 다양한 환경에서 학습되도록 설계했다. </p>
+<p>PPO와 같은 on-policy 알고리즘은 다음 정책 update를 하기 전에 batch에서 데이터를 수집하기 때문에 batch size 하이퍼파라미터는 매우 중요한 값이다. Batch size가 너무 커지면 반복적인 샘플을 포함하여 불필요한 학습을 하게 된다. Batch size는 로봇의 수와 step의 수의 곱으로 계산되는데 로봇의 수가 매우 많기 때문에 이 batch size를 줄이기 위해서는 매우 적은 step을 사용해야 한다. 하지만 GAE를 통해서 advantage를 계산하기 때문에 step size를 너무 줄일 수는 없다. 본 논문에서는 최소 25개의 steps가 필요한 것을 실험적으로 확인했다.</p>
+<p>학습 과정에서 로봇이 넘어지거나 새로운 trajectory와 지형을 탐색하기 위해 일정 시간마다 로봇을 reset해야 한다. PPO에서는 trajectory 종료 순간에만 TD target을 계산하기 때문에 중간에 멈추는 경우에 대해서 생각해야 한다. 해당 논문에서는 단순 termination과 time-out으로 두 가지의 종료 방식으로 나눈 후, time-out의 경우 TD target 형태의 bootstrapping을 적용하여 reward 추정값을 계산한다. </p>
+<p>로봇을 학습할 때 로봇과 지형에 따라 점진적으로 지형의 복잡성을 증가시키는 것이 선행 연구에서 효과적인 것을 확인했다. 해당 연구에서도 지형의 난이도에 따라 점차 난이도를 올리며 학습을 진행하고, 최종 난이도에서도 학습을 성공하면 랜덤 난이도로 돌아가 다시 학습을 수행하는 game-inspired curriculum learning을 적용한다. 로봇들이 최종 난이도를 성공하면 랜덤하게 난이도를 설정하기 때문에 모든 난이도의 지형에 로봇들이 균등하게 분포하면 해당 지형에 대한 학습이 끝났다고 판단할 수 있다.</p>
+<p>실험에서는 첫 번째로 로봇의 수가 정책 성능에 미치는 영향을 분석한다. 전체 reward를 성능 지표로 사용하기 위해 curriculum learning을 제거한다. 만약 난이도 별로 학습을 하면 좋은 정책일수록 어려운 작업을 수행하기 때문에 전체 reward는 감소할 수 있기 때문이다.
+<img loading="lazy" decoding="async" alt="" src="../assets/reviews/learning-to-walk-b0bd0a5a1a58b7af87b8.png" /></p>
+<p>Batch size를 일정하게 유지하면서 로봇의 수와 step size를 변경하여 실험을 진행한다. 로봇의 수가 많아질수록 학습 시간은 감소하지만, step size가 너무 감소하면 정책의 성능이 낮아지는 것을 확인할 수 있다. 로봇의 수가 너무 적어지면 로봇들의 샘플 분포가 iid라는 가정에서 벗어나게 되어 데이터의 다양성이 감소하게 된다. Batch size를 크게 만드는 것이 성능에는 좋지만 학습 시간도 증가한다.
+<img loading="lazy" decoding="async" alt="" src="../assets/reviews/learning-to-walk-0555a9bf3ebcc9b215af.png" /></p>
+<p>두 번째로, 시뮬레이션의 성능을 평가한다.  여러가지 형태의 로봇을 실험했는데, 이족보행 로봇의 경우 한쪽 발로 서 있는 행동에 추가 점수를 주는 reward가 필요하다는 것을 확인했다. 이를 통해 동일한 학습 프레임워크로 서로 다른 종류의 로봇을 학습시킬 수 있는 것을 확인했지만, 하나의 정책이 모든 로봇에 적용되는 foundation model인 것은 아니다.</p>
+<p>마지막으로 실제 로봇에서도 실험을 진행한다. 시뮬레이션으로 학습된 정책을 추가 학습 없이 실제 로봇에 적용했을 때 부정확한 지형 높이 정보로 인해 실제 환경에서의 robustness가 감소하는 것을 확인했다.</p>
+<p>본 연구는 최고 수준의 정책 성능을 달성하는 것을 목표로 한 것이 아니라 실제 로봇에 적용할 수 있는 수준의 정책을 매우 적은 시간으로 학습할 수 있는 학습 프레임워크를 구축했다는 의의가 있다.</p></div>
+<nav class="note-navigation" aria-label="Paper Reviews note navigation"><a class="note-navigation-previous" href="td3.html" rel="prev" aria-label="Previous note: RL_9. Addressing Function Approximation Error in Actor-Critic Methods"><span class="note-navigation-direction">← Previous</span><span class="note-navigation-title">RL_9. Addressing Function Approximation Error in Actor-Critic Methods</span></a><a class="note-navigation-next" href="rt-1.html" rel="next" aria-label="Next note: VLA_1. RT-1: Robotics Tramsformer for Real-world Control at Scale"><span class="note-navigation-direction">Next →</span><span class="note-navigation-title">VLA_1. RT-1: Robotics Tramsformer for Real-world Control at Scale</span></a></nav>
+<footer class="review-footer"><a href="../index.html#notes">← Back to all notes</a><a href="#">Back to top ↑</a></footer></article></main>
+</body></html>

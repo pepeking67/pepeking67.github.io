@@ -393,5 +393,21 @@
       "5",
       "6"
     ]
+  },
+  {
+    "slug": "learning-to-walk-in-minutes",
+    "title": "RL_10. Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+    "date": "2026-12-20",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2021",
+    "paperUrl": "https://arxiv.org/abs/2109.11978",
+    "summary": "Massively parallel RL with GPU simulator Isaac Gym",
+    "file": "learning-to-walk-in-minutes.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f881149142db439abe618f",
+    "authors": "Nikita Rudin, David Hoeller, Philipp Reist, Marco Hutter",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

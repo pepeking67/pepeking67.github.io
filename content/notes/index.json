@@ -409,5 +409,25 @@
     "authors": "Nikita Rudin, David Hoeller, Philipp Reist, Marco Hutter",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "d4pg",
+    "title": "RL_11. Distributed Distributional Deterministic Policy Gradients",
+    "date": "2026-12-29",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2018",
+    "paperUrl": "https://arxiv.org/abs/1804.08617",
+    "summary": "D4PG, distributional critic",
+    "file": "d4pg.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f881c2ad17dcf2786fef4b",
+    "authors": "Gabriel Barth-Maron, Matthew W. Hoffman, David Budden, Will Dabney, Dan Horgan, Dhruva TB, Alistair Muldal, Nicolas Heess, Timothy Lillicrap",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true,
+    "equationReferenceLabels": [
+      "2",
+      "3"
+    ]
   }
 ]

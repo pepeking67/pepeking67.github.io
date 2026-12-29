@@ -445,5 +445,21 @@
     "authors": "Evgenii Nikishin, Max Schwarzer, Pierluca D'Oro, Pierre-Luc Bacon, Aaron Courville",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "bro",
+    "title": "RL_13. Bigger, Regularized, Optimistic: scaling for compute and sample-efficient continuous control",
+    "date": "2026-12-29",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2024",
+    "paperUrl": "https://arxiv.org/abs/2405.16158",
+    "summary": "BRO",
+    "file": "bro.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f881a0b3acfa3d2189678f",
+    "authors": "Michal Nauman, Mateusz Ostaszewski, Krzysztof Jankowski, Piotr Miłoś, Marek Cygan",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

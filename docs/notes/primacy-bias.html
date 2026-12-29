@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RL_12. The Primacy Bias in Deep Reinforcement Learning — Kim Su Hwan</title>
+<meta name="description" content="Primacy bias; resets">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=bac6d840eeba"><link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../note-navigation.css?v=3e40792ef761"></head><body class="review-page"><a class="skip" href="#review-body">Skip to review</a>
+<header class="review-topbar"><a href="../index.html">Kim Su Hwan</a><a href="../index.html#notes">← All notes</a></header>
+<main class="review-shell"><article class="review-article"><header class="review-header"><p class="note-meta">Paper Reviews · RL · 2022</p><h1>RL_12. The Primacy Bias in Deep Reinforcement Learning</h1><p class="review-authors">Evgenii Nikishin, Max Schwarzer, Pierluca D&#x27;Oro, Pierre-Luc Bacon, Aaron Courville</p><div class="review-links"><a href="https://arxiv.org/abs/2205.07802" target="_blank" rel="noopener noreferrer">Original paper ↗</a></div></header>
+<div class="review-body" id="review-body"><p>이 논문은 기존의 DRL에서 발생하는 학습 초기 수집한 experience에 과적합되어 이후 수집한 데이터를 활용하지 못하는 문제(primacy bias)를 해결하고자 한다. 이 논문은 off-policy 알고리즘에서 replay buffer에 의해 이런 primacy bias가 발생한다고 주장한다. Replay buffer를 사용할 때 초기에는 데이터가 적어 buffer의 데이터들이 더 많이 학습될 가능성이 높기 때문에 이런 초기 데이터들에 과적합되는 문제가 발생한다. Replay buffer의 크기를 단순히 키워도 이후 여러 step을 거치면서 학습을 진행하는 데 이 때 여전히 초기 데이터에 과적합되어 학습이 편향되는 문제가 있다.</p>
+<p>이를 해결하기 위해 일부 neural network의 일부 layer의 parameter를 주기적으로 초기화한다. 해당 논문에서는 마지막 layer를 초기화한다.
+<img loading="lazy" decoding="async" alt="" src="../assets/reviews/primacy-bias-9aa904ab11e3c8e51c87.png" /></p>
+<p>SAC의 경우 network 전체를 초기화하는데 실험적으로 네트워크를 전부 초기화해도 replay buffer가 유지되기 때문에 빠르게 성능을 회복할 수 있는 것을 확인했다. 이를 통해 단순히 off-policy RL의 경우 네트워크 파라미터만 고려하는 것이 아니라 replay buffer의 품질을 고려해야 함을 알 수 있다. 최대한 좋은 경험을 쌓아서 이를 통해 처음부터 다시 학습하면 더 좋은 성능을 얻을 수 있다.</p></div>
+<nav class="note-navigation" aria-label="Paper Reviews note navigation"><a class="note-navigation-previous" href="d4pg.html" rel="prev" aria-label="Previous note: RL_11. Distributed Distributional Deterministic Policy Gradients"><span class="note-navigation-direction">← Previous</span><span class="note-navigation-title">RL_11. Distributed Distributional Deterministic Policy Gradients</span></a><a class="note-navigation-next" href="rt-1.html" rel="next" aria-label="Next note: VLA_1. RT-1: Robotics Tramsformer for Real-world Control at Scale"><span class="note-navigation-direction">Next →</span><span class="note-navigation-title">VLA_1. RT-1: Robotics Tramsformer for Real-world Control at Scale</span></a></nav>
+<footer class="review-footer"><a href="../index.html#notes">← Back to all notes</a><a href="#">Back to top ↑</a></footer></article></main>
+</body></html>

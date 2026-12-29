@@ -429,5 +429,21 @@
       "2",
       "3"
     ]
+  },
+  {
+    "slug": "primacy-bias",
+    "title": "RL_12. The Primacy Bias in Deep Reinforcement Learning",
+    "date": "2026-12-29",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2022",
+    "paperUrl": "https://arxiv.org/abs/2205.07802",
+    "summary": "Primacy bias; resets",
+    "file": "primacy-bias.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8812ca1e6dbb4fc376a26",
+    "authors": "Evgenii Nikishin, Max Schwarzer, Pierluca D'Oro, Pierre-Luc Bacon, Aaron Courville",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

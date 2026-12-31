@@ -477,5 +477,21 @@
     "authors": "Zechu Li, Tao Chen, Zhang-Wei Hong, Anurag Ajay, Pulkit Agrawal",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "redq",
+    "title": "RL_15. Randomized Ensembled Double Q-Learning: Learning Fast Without a Model",
+    "date": "2027-01-01",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2021",
+    "paperUrl": "https://arxiv.org/abs/2101.05982",
+    "summary": "REDQ",
+    "file": "redq.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8813da998cb9067c714e1",
+    "authors": "Xinyue Chen, Che Wang, Zijian Zhou, Keith Ross",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

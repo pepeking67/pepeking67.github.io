@@ -461,5 +461,21 @@
     "authors": "Michal Nauman, Mateusz Ostaszewski, Krzysztof Jankowski, Piotr Miłoś, Marek Cygan",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "pql",
+    "title": "RL_14. Parallel Q-Learning: Scaling Off-policy Reinforcement Learning under Massively Parallel Simulation",
+    "date": "2026-12-31",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2023",
+    "paperUrl": "https://arxiv.org/abs/2307.12983",
+    "summary": "PQL, actor, V-learner, P-learner",
+    "file": "pql.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8814dad9dcf3aa55d8416",
+    "authors": "Zechu Li, Tao Chen, Zhang-Wei Hong, Anurag Ajay, Pulkit Agrawal",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

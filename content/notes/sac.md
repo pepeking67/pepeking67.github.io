@@ -114,4 +114,4 @@ $$
 이처럼 V와 Q를 학습하는 critic과 이를 사용해서 policy를 업데이트하는 actor 구조를 사용한다. 
 </p>
 
-기존 On-policy 알고리즘의 높은 Sample Complexity를 해결하기 위해 Replay Buffer를 활용하는 Off-policy 학습 방식을 채택하고, 이로 인한 학습 불안정성을 완화하기 위해 Maximum Entropy Framework를 도입하였다. 이러한 Framework에서 Soft Policy Iteration이 유한한 Action Space에 대해 최적 정책으로 수렴함을 이론적으로 증명하였으며, 이를 Continuous Action Space에 적용할 수 있도록 신경망 기반의 함수 근사를 통해 구현한 알고리즘이 SAC이다.
+기존 On-policy 알고리즘의 높은 Sample Complexity를 해결하기 위해 Replay Buffer를 활용하는 Off-policy 학습 방식을 채택하고, 이로 인한 학습 불안정성을 완화하기 위해 Maximum Entropy Framework를 도입하였다. 이를 통해 target network의 분포가 달라 부정확한 학습이 이루어져 학습 안정성이 떨어지는 문제를 완화한다. 이러한 Framework에서 Soft Policy Iteration이 유한한 Action Space에 대해 최적 정책으로 수렴함을 이론적으로 증명하였으며, 이를 Continuous Action Space에 적용할 수 있도록 신경망 기반의 함수 근사를 통해 구현한 알고리즘이 SAC이다.

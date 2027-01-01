@@ -493,5 +493,21 @@
     "authors": "Xinyue Chen, Che Wang, Zijian Zhou, Keith Ross",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "droq",
+    "title": "RL_16. Dropout Q-Functions for Doubly Efficient Reinforcement Learning",
+    "date": "2027-01-01",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2021 (arXiv) / 2022 (ICLR)",
+    "paperUrl": "https://arxiv.org/abs/2110.02034",
+    "summary": "DroQ, ensemble to dropout",
+    "file": "droq.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8811bb3c2f36d1201e5f4",
+    "authors": "Takuya Hiraoka, Takahisa Imagawa, Taisei Hashimoto, Takashi Onishi, Yoshimasa Tsuruoka",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]

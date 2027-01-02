@@ -509,5 +509,21 @@
     "authors": "Takuya Hiraoka, Takahisa Imagawa, Taisei Hashimoto, Takashi Onishi, Yoshimasa Tsuruoka",
     "sourceFormat": "notion-v2",
     "internalNoteLinks": true
+  },
+  {
+    "slug": "crossq",
+    "title": "RL_17. CrossQ: Batch Normalization in Deep Reinforcement Learning for Greater Sample Efficiency and Simplicity",
+    "date": "2027-01-02",
+    "category": "Paper Reviews",
+    "topic": "RL",
+    "paperYear": "2019 (arXiv) / 2024 (ICLR)",
+    "paperUrl": "https://arxiv.org/abs/1902.05605",
+    "summary": "CrossQ, removing target network, batch normalization in off-policy RL",
+    "file": "crossq.md",
+    "dateLabel": "Imported",
+    "sourceId": "4340ad69a5f8815ab6effbaa1084bd7d",
+    "authors": "Aditya Bhatt, Daniel Palenicek, Boris Belousov, Max Argus, Artemij Amiranashvili, Thomas Brox, Jan Peters",
+    "sourceFormat": "notion-v2",
+    "internalNoteLinks": true
   }
 ]
